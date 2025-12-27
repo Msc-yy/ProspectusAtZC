@@ -1,0 +1,454 @@
+/* 全局样式重置 */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    line-height: 1.6;
+    color: #333;
+    background-color: #f5f5f5;
+}
+
+/* 头部样式 */
+.header {
+    background-image: url('imgs/bj.jpg');
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    padding: 60px 0;
+    position: relative;
+    color: white;
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.6);
+    transition: background-image 1s ease-in-out;
+    animation: fadeIn 1s ease-in-out;
+}
+
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+.header::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.2);
+    z-index: 1;
+}
+
+.header-content {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+.teacher-info {
+    display: flex;
+    align-items: center;
+    background-color: rgba(255, 255, 255, 0.25);
+    padding: 30px;
+    border-radius: 10px;
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+}
+
+.teacher-photo {
+    width: 180px;
+    height: 240px;
+    border-radius: 10px;
+    object-fit: cover;
+    margin-right: 40px;
+    border: 4px solid white;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.teacher-details h1 {
+    font-size: 36px;
+    margin-bottom: 15px;
+    color: white;
+}
+
+.teacher-details p {
+    font-size: 18px;
+    margin-bottom: 8px;
+    color: white;
+}
+
+/* 主内容区域 */
+.main-content {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* 导航栏样式 */
+.nav-bar {
+    display: flex;
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    margin-bottom: 30px;
+    overflow-x: auto;
+}
+
+.nav-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 15px 10px;
+    background-color: transparent;
+    border: none;
+    color: #555;
+    font-size: 16px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    border-bottom: 3px solid transparent;
+}
+
+.nav-btn:hover {
+    background-color: #f0f0f0;
+    color: #007b51;
+}
+
+.nav-btn.active {
+    background-color: #007b51;
+    color: white;
+    border-bottom-color: #007b51;
+}
+
+/* 内容展示区域 */
+.content-container {
+    background-color: white;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    padding: 40px;
+    min-height: 500px;
+}
+
+.content-section {
+    display: none;
+}
+
+.content-section.active {
+    display: block;
+}
+
+/* 内容区域样式 */
+.content-section h2 {
+    font-size: 28px;
+    color: #007b51;
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #e0e0e0;
+}
+
+.content-section h3 {
+    font-size: 22px;
+    color: #555;
+    margin-top: 30px;
+    margin-bottom: 15px;
+}
+
+.content-section p {
+    margin-bottom: 15px;
+    text-align: justify;
+}
+
+.content-section ul,
+.content-section ol {
+    margin-bottom: 20px;
+    margin-left: 0;
+    padding-left: 0;
+    list-style-type: none;
+}
+
+.content-section li {
+    margin-bottom: 15px;
+    text-align: justify;
+    background-color: white;
+    padding: 15px 20px;
+    border-radius: 8px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    cursor: pointer;
+}
+
+.content-section li::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 50%;
+    width: 0;
+    height: 100%;
+    background-color: rgba(0, 123, 81, 0.3);
+    transition: all 0.4s ease;
+    z-index: 0;
+    transform: translateX(-50%);
+}
+
+.content-section li:hover {
+    color: #004d33;
+    box-shadow: 0 4px 12px rgba(0, 123, 81, 0.2);
+}
+
+.content-section li:hover::before {
+    width: 100%;
+}
+
+.content-section li * {
+    position: relative;
+    z-index: 1;
+}
+
+.content-section ul li {
+    list-style-type: none;
+    padding-left: 20px;
+}
+
+.content-section ol li {
+    list-style-type: decimal;
+    padding-left: 40px;
+    counter-increment: item;
+}
+
+.content-section ol li::marker {
+    color: #007b51;
+    font-weight: bold;
+    font-size: 16px;
+    position: relative;
+    z-index: 1;
+}
+
+.content-section ul li::marker {
+    display: none;
+}
+
+/* 技术研发板块样式 */
+.research-container {
+    display: flex;
+    flex-direction: column;
+    gap: 40px;
+    margin-top: 20px;
+}
+
+.research-item {
+    display: flex;
+    align-items: stretch;
+    background-color: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+/* 使用nth-child实现左右交错布局 */
+.research-item:nth-child(odd) {
+    flex-direction: row;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+.research-item:nth-child(even) {
+    flex-direction: row-reverse;
+    margin-right: 0;
+    margin-left: 0;
+}
+
+/* 添加交错的外边距，增强错落感 */
+.research-item:nth-child(odd) .research-content {
+    padding-left: 40px;
+    padding-right: 20px;
+}
+
+.research-item:nth-child(even) .research-content {
+    padding-left: 20px;
+    padding-right: 40px;
+}
+
+/* 调整装饰线位置，增强交错感 */
+.research-item:nth-child(odd)::before {
+    right: 20px;
+}
+
+.research-item:nth-child(even)::before {
+    left: 20px;
+}
+
+.research-item:hover {
+    box-shadow: 0 8px 24px rgba(0, 123, 81, 0.25);
+    transform: translateY(-4px);
+}
+
+.research-image {
+    width: 45%;
+    overflow: hidden;
+    position: relative;
+}
+
+.research-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.research-item:hover .research-image img {
+    transform: scale(1.1);
+}
+
+.research-content {
+    width: 55%;
+    padding: 40px 35px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.research-content h3 {
+    font-size: 22px;
+    color: #007b51;
+    margin-bottom: 18px;
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+.research-content p {
+    font-size: 16px;
+    color: #444;
+    line-height: 1.8;
+    margin: 0;
+    text-align: justify;
+}
+
+/* 添加交错的装饰元素 */
+.research-item:nth-child(odd)::before {
+    content: '';
+    position: absolute;
+    right: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    background-color: #007b51;
+    border-radius: 2px;
+}
+
+.research-item:nth-child(even)::before {
+    content: '';
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 4px;
+    height: 60%;
+    background-color: #007b51;
+    border-radius: 2px;
+}
+
+/* 响应式设计 */
+@media (max-width: 992px) {
+    .teacher-info {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .teacher-photo {
+        margin-right: 0;
+        margin-bottom: 30px;
+    }
+    
+    .nav-bar {
+        flex-wrap: wrap;
+    }
+    
+    .nav-btn {
+        min-width: 150px;
+    }
+}
+
+@media (max-width: 768px) {
+    .header {
+        padding: 40px 0;
+    }
+    
+    .teacher-photo {
+        width: 150px;
+        height: 200px;
+    }
+    
+    .teacher-details h1 {
+        font-size: 28px;
+    }
+    
+    .teacher-details p {
+        font-size: 16px;
+    }
+    
+    .content-container {
+        padding: 25px;
+    }
+    
+    .content-section h2 {
+        font-size: 24px;
+    }
+    
+    .content-section h3 {
+        font-size: 20px;
+    }
+    
+    /* 技术研发板块响应式 */
+    .research-item {
+        flex-direction: column;
+        text-align: center;
+    }
+    
+    .research-image,
+    .research-content {
+        width: 100%;
+    }
+    
+    .research-image {
+        height: 200px;
+    }
+    
+    .research-content {
+        padding: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    .teacher-info {
+        padding: 20px;
+    }
+    
+    .teacher-photo {
+        width: 120px;
+        height: 160px;
+    }
+    
+    .teacher-details h1 {
+        font-size: 24px;
+    }
+    
+    .nav-btn {
+        min-width: 100%;
+    }
+    
+    .content-container {
+        padding: 20px;
+    }
+}
